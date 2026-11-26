@@ -36,8 +36,16 @@ TRANSLATION STATUS
   Wireless two-player screens and GBA-slot messages: translated, untested (need a second DS / a GBA cartridge)
 
 KNOWN ISSUES
-  None known. Some long names are shortened to fit fixed boxes (e.g. "Resist. A" in speaker tags).
+  Some long names are shortened to fit fixed boxes (e.g. "Resist. A" in speaker tags).
+  Quick Command buttons: two late-game weapons, High Metal Katana and Battle Moon Circle, are too long for two
+  lines and still break mid-word; a few other long names are hyphenated ("High Me- / tal Axe").
   Report bugs at the GitHub address above, with a savestate if you can.
+
+CHANGES
+  v1.1  Shop buy window ("Owned" / "Buy these?") translated in every shop. Quick Command buttons wrap at
+        spaces instead of mid-word. "Forjemini Island" renamed "Fore Gemini Island" (the Twin Islands).
+        Thanks to the player who reported these (issue #1).
+  v1.0  First release.
 
 CREDITS
   Translation, hacking and tools: minhnhattonthat.

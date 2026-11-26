@@ -7,7 +7,14 @@ Updated at the end of every session. Keep it to what the next session needs; his
   9e061555591232215808ce2c9c16615fb70344ac (patched CRC32 06BB5C91; rebuilt at HEAD and patch re-applied before
   publishing: identical), check.py green (71 tests). Next: player bug reports (`gh issue list --label bug`); any
   later release waits for the owner's word.
-- **Session 28 (2026-11-26): issue #1 (player report on v1.0), fixed, not released.** Build sha1
+- **v1.1 published 2026-11-26 (D18):** `release/Bouken-ou_Beet_Vandel_vs_Busters_EN_v1.1.zip` (sha1
+  9e1faaae6564653eb410b4c5c247f8c1e70e164d; xdelta 621e0e21c950689ba452d73a49c32c7aa87ca134), patched CRC32 92995CA3,
+  build sha1 a9884af44fe7479bdc2d5a11e990844885e7c30a. Gates: story 25/25 (rom_00 r7 ok), visual 210/210 (re-toured
+  newgame, menu_quickcmd, new shop_weapon_buy_ok, and `issue1_quickcmd` = the player-save shots), textcov 0 failing,
+  jp_left 0. jp_left now also scans the odd word phase (skill update): 125 odd-offset arm9 code runs (v1.0 build had
+  127 under the new scan) added to `tools/jp_known.txt` after `tools/jpwhere.py` placed every one in arm9 at an odd
+  offset. Next: player bug reports.
+- **Session 28 (2026-11-26): issue #1 (player report on v1.0), fixed.** Build sha1
   a9884af44fe7479bdc2d5a11e990844885e7c30a, check.py green (71), smoke ok. Player save: `work/states/issue1_player.sav`
   (+ `.dsv` via `tools/sav2dsv.py`); route to Quick Command in `docs/re/vwf.md` §Two-line button labels and below.
   - Buy confirm window (`所持数` / `買いますか？`, every buy shop): `screen/shop_arm_buy_sub` had no rows; the survey
@@ -18,9 +25,7 @@ Updated at the end of every session. Keep it to what the next session needs; his
     (`work/issues/1/fin.png`) and a QA build with long names (`qc8_zoom.png`, `qc9_zoom.png`).
   - "Forjemini Island" -> "Fore Gemini Island" (rom.00C88, glossary, D15); seen in `newgame` (`work/issues/1/ship`).
   - "Bronze Katana" kept (D16).
-  - **Before a v1.1 release:** the script change (rom_00) and the new build need `storych.py` + a story verdict for
-    rom_00, a visual re-tour of the changed scenes (newgame, menu_quickcmd, shop_*) + `qa_gate init --build`, then
-    `tools/release.py --version 1.1`, only on the owner's word.
+  - Released as v1.1 (above).
   - Route (player save, DeSmuME): `500 -;6 t64,98;300 -;6 t128,108;300 -;6 t160,110;300 -;6 a;200 -;6 a;900 -;6
     start;200 -;6 t18,40;200 -;6 t46,120;300 -` (+ `;6 t188,176;200 -` for page 2).
 - **Phase 9 session 27 (2026-11-19), Orca worker: gates closed, release built.**

@@ -19,8 +19,12 @@ helps most.
 | Name entry | English letters by default; the kana pages are still there |
 | Wireless (two-player) screens and GBA-slot messages | Translated, but not tested (they need a second DS or a GBA cartridge) |
 
-Known issues: none known; see [Issues](../../issues). A few long names are shortened to fit fixed boxes (for example
-"Resist. A" in speaker tags, and some area names).
+Known issues (see also [Issues](../../issues)): a few long names are shortened to fit fixed boxes (for example
+"Resist. A" in speaker tags, and some area names). In Quick Command buttons, two late-game weapons (High Metal Katana,
+Battle Moon Circle) are too long for two lines and still break mid-word; a few other long names are hyphenated.
+
+Changes: **v1.1** translates the shop buy window, wraps Quick Command buttons at spaces, and renames "Forjemini
+Island" to "Fore Gemini Island" ([#1](../../issues/1)). **v1.0** was the first release.
 
 ## What's here
 
