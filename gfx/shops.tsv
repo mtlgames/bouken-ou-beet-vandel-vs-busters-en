@@ -69,6 +69,11 @@ screen/shop_arm_sell_sub.nbfc	168	50	32	12	s	15	13	c	13,15	Owned
 screen/shop_arm_sell_sub.nbfc	24	106	72	14	s	15	13	l	13,15	Sell these?
 screen/shop_arm_sell_sub.nbfc	50	135	30	12	sb	15	13	c	13,15	Yes
 screen/shop_arm_sell_sub.nbfc	137	135	31	12	sb	15	13	c	13,15	No
+# Buy confirm window (weapon, armor and item shops share it; issue #1: missed by the survey). Same layout as sell.
+screen/shop_arm_buy_sub.nbfc	168	50	32	12	s	15	13	c	13,15	Owned
+screen/shop_arm_buy_sub.nbfc	24	106	72	14	s	15	13	l	13,15	Buy these?
+screen/shop_arm_buy_sub.nbfc	50	135	30	12	sb	15	13	c	13,15	Yes
+screen/shop_arm_buy_sub.nbfc	137	135	31	12	sb	15	13	c	13,15	No
 screen/v_uptake2_base.nbfc	0	1	55	13	s	15	13	c	12,13,14,15	Uptake
 screen/v_uptake2_base.nbfc	98	8	34	8	s	14	-	c	12,13,14	Sort
 screen/v_uptake2_base.nbfc	128	76	32	12	s	15	13	l	13,15	Attack

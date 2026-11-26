@@ -32,7 +32,7 @@
   {
    "id": "rom.00C88",
    "jp": "もう　少しだ！{br}がんばれ！{page}さあ　見えてきたぞ！{br}あれが　フォージェミニ島だ！{page}着岸準備！{close}",
-   "en": "Just a little farther! Hang in there!{page}There! Land in sight! That's{br}Forjemini Island!{page}Prepare to dock!{close}",
+   "en": "Just a little farther! Hang in there!{page}There! Land in sight! That's{br}Fore Gemini Island!{page}Prepare to dock!{close}",
    "kind": "msg",
    "speaker": "船長",
    "refs": 1

@@ -66,3 +66,14 @@
 - Both bls -> engine `num_pc`: calls 0x0201F7EC, then rewrites 0x00CC..0x00D5 in the returned string as the
   single-letter pair codes of '0'..'9' (PC_D0 + d*128), so they draw and measure proportionally. Seen in game:
   `work/qa/p26_reward` ("Your reward this time is 100 Maggy."); status unchanged (`work/qa/p26_menu_status`).
+
+## Two-line button labels (issue #1, 2026-11-26)
+- 0x02020524 (8 px string loop): args r0 window, r1 x0, r2 y0, r3 max width, stack max height / string / colour.
+  Draws a code, adds its advance, and starts a new line once the pen is past max width, so English broke mid-word
+  ("Medicin/al Herb", "Lightnin/g"). 22 callers, all Quick Command buttons: 0x020CE5E0..0x020CEA28 (menu list,
+  calls seen with `tools/lua/calllog.lua FN=0x02020524` on the player's save) and 0x020CF5B0..0x020CF898 (same
+  numbers via r4/sl/fp/r6: x0 24, y0 8, width 32, height 16 = two lines). Labels: items `.name`, weapons `.name2`.
+- Entry -> engine `wrap8` (`engine.WRAP` has the rules): splits pair codes into letters, word wrap at 45 px, then a
+  hyphenated fill, then the game's own fill; leading spaces dropped. Seen: `work/issues/1/fin.png` (player save),
+  `work/issues/1/qc8_zoom.png` / `qc9_zoom.png` (QA build with long names: "High Me-/tal Axe", "Long-Ra-/nge Mode").
+- Hook code grew past 0x400 bytes: `engine.CODE_MAX` = 0x800 (data tables follow it in the block).

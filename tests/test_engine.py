@@ -107,7 +107,7 @@ def test_arm9_patch(rom, eng):
     # append + module params + arena literal + one per site + two per relocated table (literal, scale insn)
     assert len(log) == 3 + len(engine.SITES) + 2 * len(engine.RELOC)
     assert all(re.match(r'arm9 (append [0-9A-F]+ |[0-9A-F]+ [0-9a-f]+ [0-9a-f]+ )', line) for line in log)
-    assert all(v < engine.BLOCK + 0x400 for k, v in labels.items() if not k.startswith('R_'))
+    assert all(v < engine.BLOCK + engine.CODE_MAX for k, v in labels.items() if not k.startswith('R_'))
     # relocated tables: the accessor literal points at the copy in the block (block = autoload at BLOCK, stored
     # at file offset p[0] - size), which holds the original records at the new stride
     size = blocks[-1][1]

@@ -101,7 +101,7 @@ a batch line has the JP term without the EN form.
 | 魔人博士 | Vandel Scholar |  | Epithet: game-original or unconfirmed spelling. Noa; avoids implying a medical doctor. |  |
 | 小悪魔 | Little Devil |  | Epithet: game-original or unconfirmed spelling. Rodina; flirtatious double meaning. |  |
 | 暗黒の世紀の催促人 | Debt Collector of the Dark Century |  | Epithet: game-original or unconfirmed spelling. Ganeer's elaborate self-introduction. |  |
-| フォージェミニ島 | Forjemini Island |  | Place: Proposed formal name. |  |
+| フォージェミニ島 | Fore Gemini Island |  | Place: formal name of the Twin Islands (双子島); keep "Gemini" (= twins) readable so the link shows (D15, issue #1: "Forjemini" read as a mistranslation). One line, rom.00C88. |  |
 | 双子島 | Twin Islands |  | Place: Common name for the same two-island territory. |  |
 | 東の島/東方の島 | East Island |  | Place: Directional island designation. |  |
 | 西の島/西方の島 | West Island |  | Place: Directional island designation. |  |

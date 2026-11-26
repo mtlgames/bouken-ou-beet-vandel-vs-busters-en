@@ -37,6 +37,7 @@ JIS_OVERRIDE = {'"': '”', "'": '’', '-': '‐', '`': '‘', '~': '〜', '\\'
 
 BLOCK = 0x021C7EC0       # new autoload block: the old main-arena start (arena-lo literal at ARENA_LIT)
 ARENA_LIT = 0x020F97D8
+CODE_MAX = 0x800        # hook code bytes at BLOCK; the data tables follow
 MODPARAMS = 0x02000B48
 A9 = 0x02000000
 TOKEN = re.compile(r'\{(\w+)\}|\[([0-9A-F]{4})\]')
@@ -335,6 +336,225 @@ npd:
     pop {{r4, lr}}
     bx lr
 
+wrap8:
+    push {{r4, r5, r6, r7, r8, sb, sl, fp, lr}}
+    sub sp, sp, #0x120
+    str r0, [sp, #4]
+    add r3, r3, #{WRAP_PAD}
+    str r3, [sp, #8]
+    ldr r0, [sp, #0x144]
+    str r0, [sp, #0xc]
+    ldr r0, [sp, #0x14c]
+    str r0, [sp]
+    str r1, [sp, #0x10]
+    str r2, [sp, #0x14]
+    ldr r5, [sp, #0x148]
+    add r7, sp, #0x20
+    mov r8, #0x7e
+w8dec:
+    ldrh r0, [r5], #2
+    cmp r0, #0
+    beq w8decd
+    sub r1, r0, #0x2000
+    cmp r1, #0x4000
+    bhs w8one
+    mov r2, r1, lsr #7
+    mov r2, r2, lsl #7
+    add r2, r2, #0x2000
+    strh r2, [r7], #2
+    subs r8, r8, #1
+    beq w8decd
+    ands r1, r1, #0x7f
+    beq w8dec
+    add r0, r1, #0x40
+    mov r0, r0, lsl #7
+w8one:
+    strh r0, [r7], #2
+    subs r8, r8, #1
+    bne w8dec
+w8decd:
+    mov r0, #0
+    strh r0, [r7]
+    str r0, [sp, #0x18]
+    str r0, [sp, #0x1c]
+w8lay:
+    add r7, sp, #0x20
+    ldr r5, [sp, #0x10]
+    ldr r4, [sp, #0x14]
+    mov r6, #1
+    mov fp, #1
+w8lp:
+    ldrh r8, [r7]
+    cmp r8, #0
+    beq w8end
+    ldr r0, [sp, #0x1c]
+    cmp r0, #0
+    beq w8nohc
+    ldr r1, [sp, #0x14]
+    sub r0, r4, r1
+    ldr r1, [sp, #0xc]
+    cmp r0, r1
+    bge w8end
+w8nohc:
+    ldr r1, lit_spc
+    cmp r8, r1
+    bne w8nsp
+    mov r6, #1
+    add r7, r7, #2
+    ldr r0, [sp, #0x10]
+    cmp r5, r0
+    beq w8lp
+    mov r0, #0
+    mov r1, r8
+    bl wcode
+    add r5, r5, r0
+    b w8lp
+w8nsp:
+    cmp r6, #0
+    beq w8inw
+    mov r6, #0
+    mov sl, r7
+    mov ip, #0
+w8ms:
+    ldrh sb, [sl], #2
+    cmp sb, #0
+    beq w8msd
+    ldr r0, lit_spc
+    cmp sb, r0
+    beq w8msd
+    mov r0, #0
+    mov r1, sb
+    bl wcode
+    add ip, ip, r0
+    ldr r0, lit_hyp
+    cmp sb, r0
+    bne w8ms
+w8msd:
+    ldr r0, [sp, #0x10]
+    sub r1, r5, r0
+    ldr r2, [sp, #8]
+    add r3, r1, ip
+    cmp r3, r2
+    movle fp, #1
+    ble w8inw
+    mov fp, #0
+    cmp r1, #0
+    beq w8inw
+    ldr r3, [sp, #0x18]
+    cmp r3, #0
+    beq w8nlw
+    sub r3, r2, r1
+    cmp r3, #{WRAP_MINFRAG}
+    bge w8inw
+w8nlw:
+    mov r5, r0
+    add r4, r4, #8
+    cmp ip, r2
+    movle fp, #1
+    b w8lp
+w8inw:
+    cmp fp, #0
+    bne w8drw
+    ldr r0, [sp, #0x18]
+    cmp r0, #2
+    beq w8fill
+    ldrh r1, [r7, #2]
+    cmp r1, #0
+    beq w8drw
+    ldr r0, lit_spc
+    cmp r1, r0
+    beq w8drw
+    ldr r0, lit_hyp
+    cmp r8, r0
+    beq w8drw
+    mov r0, #0
+    mov r1, r8
+    bl wcode
+    mov sb, r0
+    mov r0, #0
+    ldr r1, lit_hyp
+    bl wcode
+    add sb, sb, r0
+    add sb, sb, r5
+    ldr r0, [sp, #0x10]
+    sub sb, sb, r0
+    ldr r1, [sp, #8]
+    cmp sb, r1
+    ble w8drw
+    ldr r0, [sp, #0x1c]
+    cmp r0, #0
+    beq w8hskip
+    ldr r0, [sp, #4]
+    mov r1, r5
+    mov r2, r4
+    ldr r3, lit_hyp
+    bl #0x020202A4
+w8hskip:
+    ldr r5, [sp, #0x10]
+    add r4, r4, #8
+    b w8lp
+w8fill:
+    mov r0, #0
+    mov r1, r8
+    bl wcode
+    add r0, r0, r5
+    ldr r1, [sp, #0x10]
+    sub r0, r0, r1
+    ldr r2, [sp, #8]
+    add r2, r2, #{WRAP_FILL_EXTRA}
+    cmp r0, r2
+    ble w8drw
+    cmp r5, r1
+    beq w8drw
+    mov r5, r1
+    add r4, r4, #8
+    b w8lp
+w8drw:
+    ldr r0, [sp, #0x1c]
+    cmp r0, #0
+    beq w8dskip
+    ldr r0, [sp, #4]
+    mov r1, r5
+    mov r2, r4
+    mov r3, r8
+    bl #0x020202A4
+w8dskip:
+    mov r0, #0
+    mov r1, r8
+    bl wcode
+    add r5, r5, r0
+    add r7, r7, #2
+    ldr r0, lit_hyp
+    cmp r8, r0
+    moveq r6, #1
+    b w8lp
+w8end:
+    ldr r0, [sp, #0x1c]
+    cmp r0, #0
+    bne w8exit
+    ldr r1, [sp, #0x14]
+    sub r0, r4, r1
+    add r0, r0, #8
+    ldr r1, [sp, #0xc]
+    ldr r2, [sp, #0x18]
+    cmp r0, r1
+    ble w8go
+    cmp r2, #2
+    bge w8go
+    add r2, r2, #1
+    str r2, [sp, #0x18]
+    b w8lay
+w8go:
+    mov r0, #1
+    str r0, [sp, #0x1c]
+    b w8lay
+w8exit:
+    add sp, sp, #0x120
+    pop {{r4, r5, r6, r7, r8, sb, sl, fp, lr}}
+    bx lr
+
+lit_spc: .word {W8_SPC}
+lit_hyp: .word {W8_HYP}
 lit_eshort: .word {ESHORT}
 lit_ones: .word 0x11111111
 lit_t12: .word {T12}
@@ -377,6 +597,9 @@ SITES = {
     0x0201F6E8: ('3f0000eb', 'bl num_pc'),        # message formatter 0x0201F670 [FF01] (appraiser reward/level) and
     0x02024E98: ('53eaffeb', 'bl num_pc'),        #   quest {count}: int -> full-width digits (0x0201F7EC, 12 px
     #   pitch: "1 0 0 Maggy") -> the proportional digit codes. Status columns call 0x0201F7EC directly: unchanged.
+    0x02020524: ('f04f2de9', 'b wrap8'),          # 8 px string loop with a pixel-width wrap (two-line button labels:
+                                                  #   Quick Command, 22 callers) broke mid-word ("Medicin/al Herb",
+                                                  #   issue #1) -> word wrap, hyphenated fill as fallback (WRAP)
     0x0204BF00: ('022ca0e3', 'mov r2, #0x400'),  # dialogue expansion buffer (frame 0x41C, buffer sp+0x1C..0x41C):
                                                   #   clear all 0x400 bytes, not 0x200 (MSG_CODES)
     0x0208F7D0: ('0172feeb', 'bl elem_rect'),     # monster book 属性 value window: rect(x 25, y 3, w 2, [sp] h 2)
@@ -394,6 +617,16 @@ SITES = {
     0x02066770: ('0910a0e3', 'mov r1, #6'), 0x02066774: ('1220a0e3', 'mov r2, #0x13'),    # 29 Right Leg
     0x020667BC: ('0410a0e3', 'mov r1, #1'), 0x020667C0: ('1220a0e3', 'mov r2, #0x13'),    # 30 Left Leg
 }
+
+# wrap8 (site 0x02020524; args r0 window, r1 x0, r2 y0, r3 max width, stack: max height, string, colour). The game
+# drew a glyph while the pen was at most `max width` past x0 and so let a line run to max width + 8 (5 kanji in 40 px).
+# English lines may run to max width + WRAP_PAD: 45 px for the callers' 32, the room right of the Quick Command icon
+# (x0 24 in the window; button inner edge ~221 on screen, text from ~175; work/issues/1). Pair codes are split into
+# single letters (same pixels), then up to three layouts are tried and the first that fits max height is drawn:
+# 0 word wrap (break at spaces and after '-'), 1 fill with a hyphen inside a word (never leaving less than
+# WRAP_MINFRAG px at the line end), 2 fill without hyphens to max width + 16 (the game's own allowance: a 16 px pair
+# could start at max width; the last letter may touch the button frame). A new line never starts with a space.
+WRAP = {'WRAP_PAD': 13, 'WRAP_MINFRAG': 14, 'WRAP_FILL_EXTRA': 3}
 
 # Monster book element value window, in tiles (h stays the caller's 2): 72 x 16 px at (184, 40), one row under the
 # Element label (gfx/info.tsv, x 161-196) and 16 px right of the HP value (window x 17 w 4, ends at 168); the R button
@@ -547,7 +780,7 @@ class Engine:
     def block(self):
         """(code+data bytes, labels) of the hook block at BLOCK."""
         from keystone import Ks, KS_ARCH_ARM, KS_MODE_ARM
-        data_off = 0x400
+        data_off = CODE_MAX
         lay = {}
         pos = data_off
         data = self._data()
@@ -557,6 +790,8 @@ class Engine:
         fields = {k: '0x%08X' % v for k, v in lay.items() if not k.startswith('R_')}
         fields.update({k: '0x%X' % v for k, v in FW.items()})
         fields.update({k: '0x%X' % v for k, v in ELEM_WIN.items()})
+        fields.update({k: '0x%X' % v for k, v in WRAP.items()})
+        fields.update(W8_SPC='0x%X' % (EBASE + SLOT[' '] * 128), W8_HYP='0x%X' % (EBASE + SLOT['-'] * 128))
         src = ASM.format(**fields)
         ks = Ks(KS_ARCH_ARM, KS_MODE_ARM)
         enc, _ = ks.asm(src, BLOCK)

@@ -254,6 +254,7 @@ sheet	file	text	what
 036	screen/shop_appraise.nbfc	鑑定 ?	Fragmented shop caption
 036	screen/shop_arm.nbfc	防具屋 ?	Fragmented armor shop caption
 036	screen/shop_arm_buy_base.nbfc	防具購入 ARM PURCHASE SELECT ならびかえ MG 攻撃 防御 命中 回避 必要Lv MAX もどる	Armor purchase screen labels and buttons
+036	screen/shop_arm_buy_sub.nbfc	所持数 買いますか？ はい いいえ	Purchase quantity and confirmation window, all buy shops (its own palette renders black, so the survey missed it: issue #1, tools/darkpal.py)
 036	screen/shop_arm_hone_win.nbfc	MAX 防御 回避 鍛えますか？ はい いいえ	Armor enhancement confirmation window
 036	screen/shop_arm_sell_base.nbfc	防具売却 ARM SELLOUT SELECT ならびかえ MG 攻撃 防御 命中 回避 必要Lv MAX もどる	Armor sale screen labels and buttons
 036	screen/shop_arm_sell_sub.nbfc	所持数 売りますか？ はい いいえ	Sale quantity and confirmation window
